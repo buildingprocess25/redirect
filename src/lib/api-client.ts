@@ -12,11 +12,13 @@ export class ApiClientError extends Error {
   }
 }
 
+/**
+ * API Handbook selalu di domain yang sama (Vercel Functions di api/), jadi
+ * VITE_API_BASE_URL sengaja tidak dipakai: project Vercel lama masih punya env
+ * itu (mis. localhost atau server Biznet) dan akan membuat permintaan gagal.
+ */
 export function getApiUrl(path: string) {
-  const baseUrl = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "")
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`
-
-  return `${baseUrl}${normalizedPath}`
+  return path.startsWith("/") ? path : `/${path}`
 }
 
 async function assertOk(response: Response) {
