@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "regions": ["sin1"],
+  "functions": {
+    "api/**/*.ts": {
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    { "source": "/v1/handbook", "destination": "/api/handbook" },
+    {
+      "source": "/v1/handbook/files/:fileId/cover",
+      "destination": "/api/handbook/cover?fileId=:fileId"
+    },
+    {
+      "source": "/v1/handbook/files/:fileId",
+      "destination": "/api/handbook/file?fileId=:fileId"
+    }
+  ]
+}

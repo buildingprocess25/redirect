@@ -1,0 +1,385 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+/* Layar dengan tinggi cukup (≥ 640px) — dipakai untuk memperbesar elemen tanpa memicu scroll. */
+@custom-variant tall (@media (min-height: 40rem));
+/* Desktop dengan tinggi lega (≥ 820px), misal untuk judul besar di halaman login. */
+@custom-variant tall-desktop (@media (min-height: 51.25rem));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Geist Variable", sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-auth-link: var(--auth-link);
+  --color-fascia-red: var(--fascia-red);
+  --color-fascia-yellow: var(--fascia-yellow);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.148 0.004 228.8);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.148 0.004 228.8);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.148 0.004 228.8);
+  --primary: #e6000b;
+  --primary-foreground: oklch(0.971 0.013 17.38);
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+  --muted: oklch(0.963 0.002 197.1);
+  --muted-foreground: oklch(0.56 0.021 213.5);
+  --accent: oklch(0.963 0.002 197.1);
+  --accent-foreground: oklch(0.218 0.008 223.9);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.925 0.005 214.3);
+  --input: oklch(0.925 0.005 214.3);
+  --ring: oklch(0.723 0.014 214.4);
+  --chart-1: oklch(0.81 0.117 11.638);
+  --chart-2: oklch(0.645 0.246 16.439);
+  --chart-3: oklch(0.586 0.253 17.585);
+  --chart-4: oklch(0.514 0.222 16.935);
+  --chart-5: oklch(0.455 0.188 13.697);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.987 0.002 197.1);
+  --sidebar-foreground: oklch(0.148 0.004 228.8);
+  --sidebar-primary: #e6000b;
+  --sidebar-primary-foreground: oklch(0.971 0.013 17.38);
+  --sidebar-accent: oklch(0.963 0.002 197.1);
+  --sidebar-accent-foreground: oklch(0.218 0.008 223.9);
+  --sidebar-border: oklch(0.925 0.005 214.3);
+  --sidebar-ring: oklch(0.723 0.014 214.4);
+  /* Halaman login: latar putih keabuan dengan garis gambar tinta gelap, dan warna fascia toko Alfamart. */
+  --panel: #f4f5f6;
+  --panel-foreground: #1d2226;
+  /* Merah sedikit lebih gelap untuk teks link kecil di latar terang (kontras AA). */
+  --auth-link: #c0000a;
+  --fascia-red: #e6000b;
+  --fascia-yellow: #ffc20e;
+}
+
+/*
+ * Animasi gambar kerja di halaman login: garis "digambar" lalu warna muncul.
+ * Berjalan sekali; dimatikan untuk pengguna yang memilih reduced motion.
+ * Elemen path memakai pathLength="1" sehingga dash 1 = panjang garis penuh.
+ */
+@keyframes sketch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sketch-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+.sketch-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sketch-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--sketch-delay, 0s);
+}
+
+.sketch-fade {
+  opacity: 0;
+  animation: sketch-fade 0.5s ease-out forwards;
+  animation-delay: var(--sketch-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-draw,
+  .sketch-fade {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/*
+ * Buku Handbook interaktif (komponen IndexedBook).
+ * Wadahnya adalah container query, jadi ukuran buku mengikuti ruang yang ada:
+ * --book-w/--book-h = ukuran satu halaman, --tab-w = bagian sticky note yang
+ * menonjol keluar dari tepi halaman, --aside = lebar di kiri wadah yang dipakai
+ * konten lain selama buku tertutup (tidak diisi = 0). Diisi lewat kelas
+ * utility pada wadah; sengaja tanpa nilai bawaan di sini, karena CSS di luar
+ * layer akan menimpa utility Tailwind.
+ */
+.indexed-book-stage {
+  container-type: size;
+  --tab-w: 6.5rem;
+}
+
+/*
+ * Sticky note harus selalu muat di tinggi halaman (94%), berapa pun jumlahnya
+ * dan sependek apa pun layarnya. --tab-share = tinggi maksimal satu sticky
+ * note; huruf dikecilkan sampai label 3 baris (3 x line-height 1.15) plus
+ * padding atas-bawah masuk ke dalamnya. --tab-count diisi dari komponen.
+ */
+.indexed-book-tabs {
+  --tab-gap: 0.375rem;
+  --tab-pad-y: 0.5rem;
+  --tab-font-max: 10px;
+  --tab-share: calc(
+    (
+        var(--book-h) * 0.94 - 0.5rem - (var(--tab-count, 1) - 1) *
+          var(--tab-gap)
+      ) /
+      var(--tab-count, 1)
+  );
+  font-size: clamp(
+    7.5px,
+    calc((var(--tab-share) - var(--tab-pad-y)) / 3.45),
+    var(--tab-font-max)
+  );
+}
+
+.indexed-book {
+  /* Ukuran halaman saat buku terbuka. Dipakai juga oleh badan halaman tak
+     terlihat untuk mengukur isi (lihat prop measure IndexedBook), supaya
+     pembagian halaman tidak berubah mengikuti animasi buka-tutup. */
+  --book-w-open: calc(100cqw - var(--tab-w) - 0.5rem);
+  --book-h-open: calc(100cqh - 0.75rem);
+  /* HP: satu halaman. Tertutup: sampul + sticky note di tengah wadah. */
+  --book-w: min(
+    calc((100cqh - 1rem) * 3 / 4),
+    calc(100cqw - var(--tab-w) - 0.5rem)
+  );
+  --book-h: calc(var(--book-w) * 4 / 3);
+  width: var(--book-w);
+  height: var(--book-h);
+  translate: calc((var(--book-w) + var(--tab-w)) / -2) -50%;
+  transition:
+    width 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    height 600ms cubic-bezier(0.65, 0, 0.35, 1),
+    translate 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* HP, terbuka: halaman memenuhi wadah supaya materi lebih lega. */
+.indexed-book[data-open="true"] {
+  --book-w: var(--book-w-open);
+  --book-h: var(--book-h-open);
+}
+
+@media (width >= 48rem) {
+  .indexed-book-stage {
+    --tab-w: 7.5rem;
+  }
+
+  .indexed-book-tabs {
+    --tab-gap: 0.5rem;
+    --tab-pad-y: 0.75rem;
+    --tab-font-max: 11px;
+  }
+
+  /* Dua halaman. Tertutup: sampul tepat di tengah ruang di kanan --aside.
+     Ukurannya tidak melebihi buku terbuka supaya tidak mengecil saat dibuka. */
+  .indexed-book {
+    --book-w-open: min(
+      calc((100cqh - 1.5rem) * 3 / 4),
+      calc(100cqw / 2 - var(--tab-w) - 0.5rem)
+    );
+    --book-h-open: calc(var(--book-w-open) * 4 / 3);
+    --book-w: min(
+      calc((100cqh - 1.5rem) * 3 / 4),
+      calc(100cqw / 2 - var(--tab-w) - 0.5rem),
+      calc(100cqw - var(--aside, 0px) - 2 * var(--tab-w) - 1rem)
+    );
+    --book-h: calc(var(--book-w) * 4 / 3);
+    translate: calc(var(--aside, 0px) / 2 - 50%) -50%;
+  }
+
+  /* Terbuka: memakai seluruh wadah, punggung buku tepat di tengah, jadi kedua
+     halaman simetris dan sticky note tetap muat di kanan. */
+  .indexed-book[data-open="true"] {
+    --book-w: var(--book-w-open);
+    --book-h: var(--book-h-open);
+    translate: 0 -50%;
+  }
+}
+
+/* Lembar yang sedang dibalik saat pindah divisi. Berputar pada punggung buku. */
+@keyframes book-page-forward {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+
+@keyframes book-page-backward {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Bayangan di lembar dan di halaman di bawahnya: paling gelap di tengah putaran. */
+@keyframes book-page-shade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.book-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: book-page-forward 850ms cubic-bezier(0.45, 0.05, 0.3, 1) both;
+}
+
+.book-leaf[data-direction="backward"] {
+  animation-name: book-page-backward;
+}
+
+.book-page-shade {
+  pointer-events: none;
+  opacity: 0;
+  animation: book-page-shade 850ms ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexed-book {
+    transition: none;
+  }
+
+  /* Tetap 1ms (bukan none) supaya animationend terpanggil dan lembar selesai. */
+  .book-leaf,
+  .book-page-shade {
+    animation-duration: 1ms;
+  }
+}
+
+/*
+ * Kartu kaca putih di halaman login. Kaca sedikit tembus pandang, jadi teks
+ * sekunder dan link dibuat sedikit lebih gelap agar tetap kontras AA.
+ */
+.auth-glass {
+  --muted-foreground: #525c63;
+  --input: oklch(0.88 0.006 214.3);
+  color: var(--foreground);
+}
+
+.auth-glass [data-slot="button"][data-variant="link"] {
+  color: #c0000a;
+}
+
+/* Target sentuh minimal 44px untuk input dan tombol utama. */
+.auth-glass [data-slot="input-group"],
+.auth-glass [data-slot="button"][data-size="default"] {
+  height: 2.75rem;
+}
+
+/*
+ * Satu gaya permukaan kartu untuk halaman Tentang SPARTA: putih, garis tipis,
+ * bayangan lembut. Dipakai semua kartu agar warnanya tidak berbeda-beda.
+ */
+@utility surface-card {
+  border-radius: 2rem;
+  background-color: var(--card);
+  box-shadow:
+    0 0 0 1px rgb(29 34 38 / 0.06),
+    0 1px 2px rgb(16 24 32 / 0.05),
+    0 24px 64px -32px rgb(16 24 32 / 0.3);
+}
+
+/* Area scroll tanpa scrollbar yang terlihat (scroll mouse/sentuh tetap jalan). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Satu ukuran judul section untuk seluruh halaman Tentang SPARTA. */
+@utility section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 1.4rem + 1.4vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  body {
+    -ms-overflow-style: none;
+  }
+  /* Cegah kotak biru/kuning autofill Chrome menembus pinggir rounded InputGroup. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--foreground);
+    caret-color: var(--foreground);
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}

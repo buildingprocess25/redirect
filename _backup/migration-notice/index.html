@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Halaman Telah Dipindahkan</title>
+        <!-- Memuat Tailwind CSS melalui CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Memuat font Inter dari Google Fonts -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <style>
+            /* Pengaturan font utama */
+            body {
+                font-family: "Inter", sans-serif;
+            }
+
+            /* Animasi progress bar untuk hitung mundur */
+            @keyframes loadProgress {
+                0% {
+                    width: 100%;
+                }
+                100% {
+                    width: 0%;
+                }
+            }
+
+            .animate-progress {
+                /* Durasi diatur ke 5 detik (5000ms) agar sesuai dengan hitung mundur */
+                animation: loadProgress 5s linear forwards;
+            }
+
+            /* Animasi melayang untuk ilustrasi roket */
+            @keyframes float {
+                0% {
+                    transform: translateY(0px);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+                100% {
+                    transform: translateY(0px);
+                }
+            }
+
+            .animate-float {
+                animation: float 3s ease-in-out infinite;
+            }
+        </style>
+    </head>
+
+    <body
+        class="bg-gradient-to-br from-indigo-50 to-blue-100 min-h-screen flex items-center justify-center p-4"
+    >
+        <!-- Container Utama Card -->
+        <div
+            class="bg-white rounded-3xl shadow-xl max-w-lg w-full overflow-hidden transform transition-all duration-300 hover:shadow-2xl"
+        >
+            <!-- Bagian Konten Teks -->
+            <div class="p-8 text-center">
+                <h1 class="text-2xl font-bold text-gray-800 mb-3">
+                    SPARTA Telah Pindah Server!
+                </h1>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                    Layanan dan informasi SPARTA telah dipindahkan ke server
+                    baru untuk memberikan Anda pengalaman yang lebih cepat dan
+                    lebih baik.
+                </p>
+
+                <!-- Informasi Redirect -->
+                <div
+                    class="bg-gray-50 border border-gray-100 rounded-xl p-4 mb-6"
+                >
+                    <p class="text-gray-500 text-sm mb-1">
+                        Anda akan dialihkan secara otomatis dalam
+                    </p>
+                    <div class="flex items-center justify-center space-x-2">
+                        <span
+                            id="countdown"
+                            class="text-4xl font-bold text-indigo-600"
+                            >5</span
+                        >
+                        <span class="text-gray-500 text-lg font-medium mt-1"
+                            >detik</span
+                        >
+                    </div>
+                </div>
+
+                <!-- Tombol Redirect Manual -->
+                <a
+                    href="#"
+                    id="manual-redirect-btn"
+                    class="inline-block w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition duration-200 shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50"
+                >
+                    Menuju ke Situs Baru Sekarang
+                </a>
+
+                <p class="mt-4 text-xs text-gray-400">
+                    URL Baru:
+                    <span class="text-indigo-500">sparta-alfamart.web.id</span>
+                </p>
+            </div>
+
+            <!-- Progress Bar Indicator -->
+            <div class="h-1.5 w-full bg-gray-100">
+                <div class="h-full bg-indigo-500 animate-progress"></div>
+            </div>
+        </div>
+
+        <!-- Script untuk logika hitung mundur dan pengalihan (redirect) -->
+        <script>
+            // KONFIGURASI: Ganti URL di bawah ini dengan nama domain baru Anda.
+            const targetURL = "https://sparta-alfamart.web.id"; // Contoh: "https://www.domainbaru.com"
+
+            // Atur waktu hitung mundur (dalam detik)
+            let timeLeft = 5;
+
+            // Mengambil elemen HTML untuk diupdate
+            const countdownElement = document.getElementById("countdown");
+            const manualBtn = document.getElementById("manual-redirect-btn");
+
+            // Update link tombol manual sesuai dengan target URL
+            manualBtn.href = targetURL;
+
+            // Fungsi interval yang berjalan setiap 1 detik (1000ms)
+            const timer = setInterval(() => {
+                timeLeft--;
+                countdownElement.textContent = timeLeft;
+
+                // Jika waktu habis, lakukan pengalihan
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+
+                    // Animasi transisi kecil pada body sebelum redirect (opsional)
+                    document.body.style.opacity = "0";
+                    document.body.style.transition = "opacity 0.5s ease";
+
+                    // Eksekusi pengalihan halaman setelah animasi selesai
+                    setTimeout(() => {
+                        window.location.href = targetURL;
+                        // Hapus baris alert ini saat Anda menggunakannya di situs sungguhan
+                        if (targetURL.includes("#"))
+                            alert(
+                                "Simulasi: Anda akan dialihkan ke domain baru sekarang!",
+                            );
+                    }, 500);
+                }
+            }, 1000);
+        </script>
+    </body>
+</html>
